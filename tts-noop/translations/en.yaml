@@ -1,0 +1,12 @@
+---
+configuration:
+  languages:
+    name: Languages
+    description: >-
+      Language codes to advertise as supported (separated by space).
+  debug_logging:
+    name: Debug logging
+    description: >-
+      Enable debug logging.
+network:
+  10400/tcp: tts-noop Wyoming Protocol

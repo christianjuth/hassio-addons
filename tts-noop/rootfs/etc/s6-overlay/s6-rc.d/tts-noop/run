@@ -1,0 +1,15 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# Start tts-noop service
+# ==============================================================================
+cd /usr/src
+
+flags=()
+
+if bashio::config.true 'debug_logging'; then
+    flags+=('--debug')
+fi
+exec python3 tts_noop.py \
+    --uri 'tcp://0.0.0.0:10400' \
+    ${flags[@]} $(bashio::config 'languages')
